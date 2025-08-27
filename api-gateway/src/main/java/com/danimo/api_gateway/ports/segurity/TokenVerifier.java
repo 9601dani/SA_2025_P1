@@ -8,4 +8,5 @@ public interface TokenVerifier {
     DecodedJWT verify(String token) throws JWTVerificationException;
     LocalDateTime expiresAt(String token) throws JWTVerificationException;
     boolean isExpired(String token);
+
 }

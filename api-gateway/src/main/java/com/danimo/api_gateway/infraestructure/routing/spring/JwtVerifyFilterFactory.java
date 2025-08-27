@@ -32,9 +32,9 @@ public class JwtVerifyFilterFactory extends AbstractGatewayFilterFactory<JwtVeri
             }
 
             String token = authHeader.substring(7);
-            /*if(this.tokenVerifier.isExpired(token)) {
+            if(this.tokenVerifier.isExpired(token)) {
                 throw new TokenExpiredException("Token expired");
-            }*/
+            }
 
             return chain.filter(exchange);
         };
