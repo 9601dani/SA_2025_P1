@@ -20,7 +20,7 @@ public class TokenConfig {
 
     @Bean
     public TokenSettings tokenSettings() {
-        return new TokenSettings(jwtSecret, accessTokenExpiration, refreshTokenExpiration, zone);
+        return  new TokenSettings(jwtSecret, accessTokenExpiration, refreshTokenExpiration, zone);
     }
 
 
