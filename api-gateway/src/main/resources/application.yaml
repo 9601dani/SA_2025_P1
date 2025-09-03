@@ -49,10 +49,17 @@ spring:
 
 
 
-            - id: client-public-routes
+            - id: client-private-routes
               uri: ${CLIENT_ROUTE_URI:http://localhost:8003}
               predicates:
                 - Path=/v1/client/login
+              filters:
+                - JwtVerifyFilterFactory
+
+            - id: establishment-private-routes
+              uri: ${CLIENT_ROUTE_URI:http://localhost:8004}
+              predicates:
+                - Path=/v1/establishment/**
               filters:
                 - JwtVerifyFilterFactory
 
