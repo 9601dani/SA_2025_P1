@@ -34,8 +34,6 @@ spring:
               uri: ${AUTH_ROUTE_URI:http://localhost:8001}
               predicates:
                 - Path=/v1/auth/**
-
-
             - id: user-public-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
@@ -46,9 +44,6 @@ spring:
                 - Path=/v1/users/**
               filters:
                 - JwtVerifyFilterFactory
-
-
-
             - id: client-private-routes
               uri: ${CLIENT_ROUTE_URI:http://localhost:8003}
               predicates:
@@ -64,6 +59,12 @@ spring:
               uri: ${L0CATION_ROUTE_URI:http://localhost:8004}
               predicates:
                 - Path=/v1/locations/**
+              filters:
+                - JwtVerifyFilterFactory
+            - id: restaurant-private-routes
+              uri: ${RESTAURANT_ROUTE_URI:http://localhost:8005}
+              predicates:
+                - Path=/v1/restaurant/**, /v1/categories/**
               filters:
                 - JwtVerifyFilterFactory
 
