@@ -56,10 +56,14 @@ spring:
               filters:
                 - JwtVerifyFilterFactory
 
-            - id: establishment-private-routes
-              uri: ${CLIENT_ROUTE_URI:http://localhost:8004}
+            - id: establishment-public-routes
+              uri: ${L0CATION_ROUTE_URI:http://localhost:8004}
               predicates:
-                - Path=/v1/establishment/**
+                - Path=/v1/locations/check/**
+            - id: establishment-private-routes
+              uri: ${L0CATION_ROUTE_URI:http://localhost:8004}
+              predicates:
+                - Path=/v1/locations/**
               filters:
                 - JwtVerifyFilterFactory
 
