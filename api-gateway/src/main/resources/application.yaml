@@ -37,7 +37,7 @@ spring:
             - id: user-public-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
-                - Path=/v1/users/{segment}
+                - Path=/v1/users/{segment}, /v1/locations/check/**
             - id: user-private-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
