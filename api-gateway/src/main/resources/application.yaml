@@ -37,26 +37,29 @@ spring:
             - id: user-public-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
-                - Path=/v1/users/{segment},/v1/users/check/**
+                - Path=/v1/users/*,/v1/users/check/**
             - id: user-private-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
                 - Path=/v1/users/**
               filters:
                 - JwtVerifyFilterFactory
+            - id: client-public-routes
+              uri: ${CLIENT_ROUTE_URI:http://localhost:8003}
+              predicates:
+                - Path=/v1/clients/check/**
             - id: client-private-routes
               uri: ${CLIENT_ROUTE_URI:http://localhost:8003}
               predicates:
-                - Path=/v1/client/login
+                - Path=/v1/clients/**
               filters:
                 - JwtVerifyFilterFactory
-
             - id: establishment-public-routes
-              uri: ${L0CATION_ROUTE_URI:http://localhost:8004}
+              uri: ${LOCATION_ROUTE_URI:http://localhost:8004}
               predicates:
                 - Path=/v1/locations/check/**
             - id: establishment-private-routes
-              uri: ${L0CATION_ROUTE_URI:http://localhost:8004}
+              uri: ${LOCATION_ROUTE_URI:http://localhost:8004}
               predicates:
                 - Path=/v1/locations/**
               filters:
