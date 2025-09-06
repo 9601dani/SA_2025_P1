@@ -37,7 +37,7 @@ spring:
             - id: user-public-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
-                - Path=/v1/users/{segment}, /v1/locations/check/**
+                - Path=/v1/users/{segment},/v1/users/check/**
             - id: user-private-routes
               uri: ${USER_ROUTE_URI:http://localhost:8002}
               predicates:
@@ -64,9 +64,16 @@ spring:
             - id: restaurant-private-routes
               uri: ${RESTAURANT_ROUTE_URI:http://localhost:8005}
               predicates:
-                - Path=/v1/dishes/**, /v1/categories/**, /v1/orders/**
+                - Path=/v1/dishes/**,/v1/categories/**,/v1/orders/**
               filters:
                 - JwtVerifyFilterFactory
+            - id: billing-private-routes
+              uri: ${BILLING_ROUTE_URI:http://localhost:8006}
+              predicates:
+                - Path=/v1/bills/**
+              filters:
+                - JwtVerifyFilterFactory
+
 
 
 
