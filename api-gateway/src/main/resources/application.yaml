@@ -70,6 +70,11 @@ spring:
                 - Path=/v1/dishes/**,/v1/categories/**,/v1/orders/**
               filters:
                 - JwtVerifyFilterFactory
+            - id: billing-public-routes
+              uri: ${BILLING_ROUTE_URI:http://localhost:8006}
+              predicates:
+                - Path=/v1/bills
+                - Method=POST
             - id: billing-private-routes
               uri: ${BILLING_ROUTE_URI:http://localhost:8006}
               predicates:
