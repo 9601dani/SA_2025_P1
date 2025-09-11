@@ -57,7 +57,7 @@ spring:
             - id: establishment-public-routes
               uri: ${LOCATION_ROUTE_URI:http://localhost:8004}
               predicates:
-                - Path=/v1/locations/check/**
+                - Path=/v1/locations/check/**,/v1/locations/client/**,/v1/opinions/**
             - id: establishment-private-routes
               uri: ${LOCATION_ROUTE_URI:http://localhost:8004}
               predicates:
@@ -81,6 +81,10 @@ spring:
                 - Path=/v1/bills/**
               filters:
                 - JwtVerifyFilterFactory
+            - id: hotel-public-routes
+              uri: ${HOTEL_ROUTE_URI:http://localhost:8007}
+              predicates:
+                - Path=/v1/rooms/client/availability/**,/v1/appointments/client/**
             - id: hotel-private-routes
               uri: ${HOTEL_ROUTE_URI:http://localhost:8007}
               predicates:
