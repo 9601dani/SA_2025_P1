@@ -64,6 +64,11 @@ spring:
                 - Path=/v1/locations/**
               filters:
                 - JwtVerifyFilterFactory
+            - id: restaurant-public-routes
+              uri: ${RESTAURANT_ROUTE_URI:http://localhost:8005}
+              predicates:
+                - Path=/v1/dishes/check/**
+              filters:
             - id: restaurant-private-routes
               uri: ${RESTAURANT_ROUTE_URI:http://localhost:8005}
               predicates:
@@ -84,7 +89,7 @@ spring:
             - id: hotel-public-routes
               uri: ${HOTEL_ROUTE_URI:http://localhost:8007}
               predicates:
-                - Path=/v1/rooms/client/availability/**,/v1/appointments/client/**
+                - Path=/v1/rooms/client/availability/**,/v1/appointments/client/**,/v1/rooms/check/**
             - id: hotel-private-routes
               uri: ${HOTEL_ROUTE_URI:http://localhost:8007}
               predicates:
@@ -95,6 +100,10 @@ spring:
               uri: ${REPORT_ROUTE_URI:http://localhost:8008}
               predicates:
                 - Path=/v1/reports/**
+            - id: promotions-public-routes
+              uri: ${REPORT_ROUTE_URI:http://localhost:8009}
+              predicates:
+                - Path=/v1/promotions/**
             - id: upload-public-routes
               uri: ${UPLOAD_ROUTE_URI:http://localhost:8010}
               predicates:
