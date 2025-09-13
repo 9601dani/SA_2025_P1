@@ -21,6 +21,7 @@ spring:
               '[/**]':
                 allowedOrigins:
                   - ${VM_IP:http://localhost:4200}
+                  - ${VM1_IP:http://localhost:4201}
                 allowedMethods:
                   - GET
                   - POST
@@ -101,7 +102,7 @@ spring:
               predicates:
                 - Path=/v1/reports/**
             - id: promotions-public-routes
-              uri: ${REPORT_ROUTE_URI:http://localhost:8009}
+              uri: ${PROMOTIONS_ROUTE_URI:http://localhost:8009}
               predicates:
                 - Path=/v1/promotions/**
             - id: upload-public-routes
