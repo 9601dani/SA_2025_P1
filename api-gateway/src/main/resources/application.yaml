@@ -109,6 +109,12 @@ spring:
               uri: ${UPLOAD_ROUTE_URI:http://localhost:8010}
               predicates:
                 - Path=/v1/uploads/**
+            - id: inventory-private-routes
+              uri: ${INVENTORY_ROUTE_URI:http://localhost:8011}
+              predicates:
+                - Path=/v1/products/**,/v1/stock/**,/v1/movements/**
+              filters:
+                - JwtVerifyFilterFactory
 
 
 
